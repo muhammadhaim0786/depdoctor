@@ -1,0 +1,7 @@
+# Sample requirements.txt for DepDoctor
+requests==2.31.0
+flask>=2.0
+numpy
+nose==1.3.7
+pandas~=2.2
+uvicorn[standard]==0.30.0

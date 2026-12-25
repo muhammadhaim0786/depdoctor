@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DepDoctor: is your dependency list quietly rotting?</title>
+<meta name="description" content="Paste a package.json or requirements.txt and get a dependency health report: wildcard pins, duplicates, deprecated and dormant packages, majors behind. Runs in your browser, no signup.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">100% in your browser · no signup · manifest never uploaded</span>
+    <h1>DepDoctor</h1>
+    <p class="lede">Your dependencies do not send invoices. They just quietly go dormant, get deprecated, or sit three majors behind until the upgrade becomes a rewrite. Paste a <strong>package.json</strong> or <strong>requirements.txt</strong> and get a health report in seconds.</p>
+  </header>
+
+  <section class="card">
+    <h2>Check a manifest</h2>
+    <p class="muted">Offline checks run instantly in this page. The optional live check asks the npm or PyPI registry for the latest version, last publish date and deprecation status of each package name. Package names are the only thing sent, and only when you press that button.</p>
+    <div class="drop" id="dropZone" role="button" tabindex="0" aria-label="Drop a package.json or requirements.txt file here, or click to choose a file">
+      <b>Drop package.json or requirements.txt here</b><br>or click to choose a file
+    </div>
+    <input type="file" id="fileInput" accept=".json,.txt,application/json,text/plain" hidden>
+    <textarea id="pasteBox" placeholder="Or paste your package.json / requirements.txt here, then press Analyze." aria-label="Paste a package.json or requirements.txt"></textarea>
+    <div class="btnrow">
+      <button class="primary" id="analyzeBtn">Analyze</button>
+      <button id="demoBtn">Load demo project</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+    <p class="status" id="statusLine" role="status">Nothing analyzed yet. Try the demo to see a full report in ten seconds.</p>
+  </section>
+
+  <section class="card hidden" id="dashboardCard">
+    <h2 id="projectTitle">Health report</h2>
+    <div class="scoreRow">
+      <div class="scoreBox">
+        <div class="scoreNum" id="scoreNum">-</div>
+        <div class="scoreGrade" id="scoreGrade">grade -</div>
+      </div>
+      <div class="cards" id="statCards"></div>
+    </div>
+    <p class="muted" id="scoreNote">Score starts at 100. Critical findings cost 15, high 8, medium 4, low 1.5, info 0.5. The formula is in the README, so every number is checkable.</p>
+    <div class="btnrow">
+      <button class="primary" id="liveBtn">Check live registry (latest, dormant, deprecated)</button>
+      <button id="copyBtn">Copy Markdown report</button>
+      <button id="downloadBtn">Download Markdown report</button>
+    </div>
+    <p class="status" id="liveStatus" role="status"></p>
+  </section>
+
+  <section class="card hidden" id="findingsCard">
+    <h2>Findings, worst first</h2>
+    <div class="filters">
+      <input type="search" id="searchBox" placeholder="Search by package or finding" aria-label="Search findings">
+      <select id="severityFilter" aria-label="Filter by severity">
+        <option value="">All severities</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+        <option value="info">Info</option>
+      </select>
+    </div>
+    <div id="findingsList"></div>
+  </section>
+
+  <section class="card hidden" id="depsCard">
+    <h2>Declared dependencies</h2>
+    <div class="tablewrap">
+      <table id="depTable">
+        <thead><tr>
+          <th>Package</th><th>Declared</th><th>Section</th><th>Pin style</th><th>Latest (live)</th><th>Last publish</th>
+        </tr></thead>
+        <tbody id="depBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by Muhammad Haim as part of a weekly open-source factory. MIT licensed.
+    DepDoctor checks declared dependencies only; pair it with <code>npm audit</code> or <code>pip-audit</code> for vulnerability scanning of the full transitive tree.</p>
+  </footer>
+</div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
